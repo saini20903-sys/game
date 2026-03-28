@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hill Climb Racing</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+        }
+        canvas {
+            border: 2px solid #000;
+        }
+        #game-ui {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #333;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-ui">
+        <h1>Hill Climb Racing</h1>
+        <div id="score">Score: 0</div>
+        <div id="fuel">Fuel: 100%</div>
+    </div>
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Game variables
+        let score = 0;
+        let fuel = 100;
+
+        // Game loop
+        function gameLoop() {
+            update();
+            render();
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Update game state
+        function update() {
+            // Update score and fuel
+            score += 1;
+            fuel -= 0.1;
+            document.getElementById('score').innerText = 'Score: ' + score;
+            document.getElementById('fuel').innerText = 'Fuel: ' + Math.max(fuel, 0).toFixed(2) + '%';
+
+            if (fuel <= 0) {
+                alert('Game Over!');
+                fuel = 100; // Reset fuel
+                score = 0; // Reset score
+            }
+        }
+
+        // Render game elements
+        function render() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#008000'; // Ground color
+            ctx.fillRect(0, canvas.height - 50, canvas.width, 50);
+            ctx.fillStyle = '#0000ff'; // Car color
+            ctx.fillRect(100, canvas.height - 100, 50, 30); // Car
+        }
+
+        // Start the game loop
+        gameLoop();
+    </script>
+</body>
+</html>
